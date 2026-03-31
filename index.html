@@ -307,6 +307,39 @@
         });
       }
 
+      function loadFallbackData() {
+        countries = [
+          {
+            code: "fr",
+            flag: "🇫🇷",
+            name: "France",
+            lower: "a à â æ b c ç d e é è ê ë f g h i î ï j k l m n o ô œ p q r s t u ù û ü v w x y z",
+            upper: "A À Â Æ B C Ç D E É È Ê Ë F G H I Î Ï J K L M N O Ô Œ P Q R S T U Ù Û Ü V W X Y Z"
+          },
+          {
+            code: "pl",
+            flag: "🇵🇱",
+            name: "Poland",
+            lower: "a ą b c ć d e ę f g h i j k l ł m n ń o ó p r s ś t u w y z ź ż",
+            upper: "A Ą B C Ć D E Ę F G H I J K L Ł M N Ń O Ó P R S Ś T U W Y Z Ź Ż"
+          }
+        ];
+        diacriticsByCode = {
+          fr: {
+            lower: ["à", "â", "æ", "ç", "é", "è", "ê", "ë", "î", "ï", "ô", "œ", "ù", "û", "ü"],
+            upper: ["À", "Â", "Æ", "Ç", "É", "È", "Ê", "Ë", "Î", "Ï", "Ô", "Œ", "Ù", "Û", "Ü"]
+          },
+          pl: {
+            lower: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"],
+            upper: ["Ą", "Ć", "Ę", "Ł", "Ń", "Ó", "Ś", "Ź", "Ż"]
+          }
+        };
+        diacriticsSetsByCode = {};
+        Object.entries(diacriticsByCode).forEach(([code, data]) => {
+          diacriticsSetsByCode[code] = new Set([...(data.lower || []), ...(data.upper || [])]);
+        });
+      }
+
       const storageKey = "alphabetExplorerSelection";
 
       const addScriptSelect = document.getElementById("addScriptSelect");
@@ -652,9 +685,8 @@
         try {
           await loadData();
         } catch (error) {
-          scriptBoxes.innerHTML = "<p>Failed to load data files. Check the data folder.</p>";
           console.error(error);
-          return;
+          loadFallbackData();
         }
         const state = normalizeState(loadSavedSelection());
         viewModeSelect.value = state.displayMode;
