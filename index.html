@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alphabet Explorer</title>
+    <style>
+      :root {
+        --bg: #f4f7f5;
+        --surface: #ffffff;
+        --text: #17301f;
+        --muted: #557261;
+        --accent: #1f8f4a;
+        --accent-soft: #dff3e7;
+        --border: #c7dbcf;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 20% 10%, #d9efe1 0%, transparent 35%),
+          radial-gradient(circle at 80% 90%, #d1e4f6 0%, transparent 40%),
+          var(--bg);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .app {
+        width: min(960px, 100%);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 20px 60px rgba(20, 60, 35, 0.1);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .reset-btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        border-radius: 10px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .reset-btn:hover {
+        background: #edf8f1;
+      }
+
+      .controls {
+        margin-top: 20px;
+      }
+
+      label {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        font-size: 1rem;
+        background: #fff;
+      }
+
+      .line {
+        font-size: clamp(1.1rem, 3vw, 1.5rem);
+        letter-spacing: 0.08em;
+        line-height: 1.8;
+        word-break: break-word;
+      }
+
+      .line + .line {
+        margin-top: 10px;
+      }
+
+      .label-row {
+        margin-top: 8px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .cells {
+        margin-top: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .cell {
+        min-width: 38px;
+        height: 38px;
+        padding: 0 10px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--text);
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .cell:hover {
+        background: #edf8f1;
+      }
+
+      .cell.diacritic {
+        background: #fff3e6;
+        border-color: #e7b57e;
+        color: #8a3f00;
+        font-weight: 700;
+      }
+
+      .cell.diacritic:hover {
+        background: #ffe7cf;
+      }
+
+      .add-script {
+        margin-top: 14px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .add-script select {
+        flex: 1 1 220px;
+      }
+
+      .add-btn {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #fff;
+        padding: 0 14px;
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+
+      .script-boxes {
+        margin-top: 14px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .script-box {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #f5fbf7;
+        padding: 12px;
+      }
+
+      .script-box-title {
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .script-box-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .script-box-actions {
+        display: flex;
+        gap: 6px;
+      }
+
+      .scripts-label {
+        margin-top: 16px;
+      }
+
+      .hint {
+        margin-top: 14px;
+        font-size: 0.9rem;
+      }
+
+      .copy-status {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 1rem;
+        color: #fff;
+        background: rgba(23, 48, 31, 0.9);
+        padding: 10px 14px;
+        border-radius: 10px;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      .copy-status.visible {
+        opacity: 1;
+      }
+
+      .action-btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        border-radius: 8px;
+        padding: 4px 8px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+
+      .action-btn:hover {
+        background: #edf8f1;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <div class="topbar">
+        <h1>Latin Alphabet Countries + Script Explorer</h1>
+        <div class="topbar-actions">
+          <select id="viewModeSelect" aria-label="View mode">
+            <option value="alphabet">alphabet</option>
+            <option value="diacritics">diacritics</option>
+          </select>
+          <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+        </div>
+      </div>
+      <p>Pick a country to show its Latin keyboard letters, then explore another script below.</p>
+
+      <section>
+        <label class="scripts-label">Latin scripts:</label>
+        <div class="script-boxes" id="scriptBoxes"></div>
+        <label for="addScriptSelect">Choose country script to add...</label>
+        <div class="add-script">
+          <select id="addScriptSelect"></select>
+          <button type="button" class="add-btn" id="addScriptBtn">Add script</button>
+        </div>
+
+        <p class="copy-status" id="copyStatus"></p>
+        <p class="hint">Selections are remembered in your browser via HTML5 localStorage.</p>
+      </section>
+    </main>
+
+    <script>
+      let countries = [];
+      let diacriticsByCode = {};
+      let diacriticsSetsByCode = {};
+
+      async function loadData() {
+        const [countriesRes, scriptsRes, diacriticsRes] = await Promise.all([
+          fetch("./data/countries.json"),
+          fetch("./data/scripts.json"),
+          fetch("./data/diacritics.json")
+        ]);
+
+        if (!countriesRes.ok || !scriptsRes.ok || !diacriticsRes.ok) {
+          throw new Error("Failed to load data files.");
+        }
+
+        const countriesList = await countriesRes.json();
+        const scriptsData = await scriptsRes.json();
+        diacriticsByCode = await diacriticsRes.json();
+
+        const baseAlphabet = scriptsData.baseAlphabet || {};
+        const baseLower = baseAlphabet.lower || "a b c d e f g h i j k l m n o p q r s t u v w x y z";
+        const baseUpper = baseAlphabet.upper || "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z";
+        const overrides = scriptsData.overrides || {};
+
+        countries = countriesList.map((country) => ({
+          ...country,
+          ...(overrides[country.code] || { lower: baseLower, upper: baseUpper })
+        }));
+
+        diacriticsSetsByCode = {};
+        Object.entries(diacriticsByCode).forEach(([code, data]) => {
+          diacriticsSetsByCode[code] = new Set([...(data.lower || []), ...(data.upper || [])]);
+        });
+      }
+
+      const storageKey = "alphabetExplorerSelection";
+
+      const addScriptSelect = document.getElementById("addScriptSelect");
+      const addScriptBtn = document.getElementById("addScriptBtn");
+      const viewModeSelect = document.getElementById("viewModeSelect");
+      const resetBtn = document.getElementById("resetBtn");
+      const scriptBoxes = document.getElementById("scriptBoxes");
+      const copyStatus = document.getElementById("copyStatus");
+      let copyStatusTimer = null;
+      const emptyScriptsMessage = "No added scripts yet. Add one from the list above.";
+
+      function splitChars(line) {
+        return line.trim().split(/\s+/).filter(Boolean);
+      }
+
+      async function copyChar(char) {
+        try {
+          await navigator.clipboard.writeText(char);
+          showCopyStatus(`Copied: ${char}`);
+        } catch {
+          showCopyStatus("Clipboard access failed.");
+        }
+      }
+
+      function showCopyStatus(message) {
+        copyStatus.textContent = message;
+        copyStatus.classList.add("visible");
+        if (copyStatusTimer) {
+          clearTimeout(copyStatusTimer);
+        }
+        copyStatusTimer = setTimeout(() => {
+          copyStatus.classList.remove("visible");
+        }, 1200);
+      }
+
+      function normalizeChars(charsOrLine) {
+        return Array.isArray(charsOrLine) ? charsOrLine : splitChars(charsOrLine);
+      }
+
+      function filterCharsForMode(chars, mode, scriptCode) {
+        if (mode === "diacritics") {
+          return chars.filter((char) => isDiacriticOrSpecial(char, scriptCode));
+        }
+        return chars;
+      }
+
+      function renderCells(target, charsOrLine, mode = "alphabet", scriptCode = null) {
+        target.innerHTML = "";
+        const filtered = filterCharsForMode(normalizeChars(charsOrLine), mode, scriptCode);
+        if (!filtered.length) {
+          const empty = document.createElement("span");
+          empty.textContent = mode === "diacritics" ? "(no diacritics)" : "(no base letters)";
+          target.appendChild(empty);
+          return;
+        }
+        filtered.forEach((char) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "cell";
+          if (isDiacriticOrSpecial(char, scriptCode)) {
+            button.classList.add("diacritic");
+          }
+          button.textContent = char;
+          button.title = `Copy ${char}`;
+          button.addEventListener("click", () => copyChar(char));
+          target.appendChild(button);
+        });
+      }
+
+      function isDiacriticOrSpecial(char, scriptCode = null) {
+        if (scriptCode && diacriticsSetsByCode[scriptCode]) {
+          return diacriticsSetsByCode[scriptCode].has(char);
+        }
+        return !/^[A-Za-z]$/.test(char);
+      }
+
+      function loadSavedSelection() {
+        try {
+          return JSON.parse(localStorage.getItem(storageKey) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function getCountryByCode(code) {
+        return countries.find((item) => item.code === code);
+      }
+
+      function makeScriptFromCountry(countryCode) {
+        const source = getCountryByCode(countryCode);
+        if (!source) return null;
+        return {
+          id: `country-${source.code}`,
+          sourceCode: source.code,
+          label: `${source.flag} ${source.name}`,
+          lower: source.lower,
+          upper: source.upper
+        };
+      }
+
+      function saveSelection(state) {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      }
+
+      function getDefaultState() {
+        return {
+          displayMode: "alphabet",
+          scriptOrder: ["fr", "pl"],
+          scriptsByCode: {}
+        };
+      }
+
+      function normalizeState(raw) {
+        const state = { ...getDefaultState(), ...(raw || {}) };
+        if (!["alphabet", "diacritics"].includes(state.displayMode)) {
+          state.displayMode = "alphabet";
+        }
+        if (!Array.isArray(state.scriptOrder)) {
+          state.scriptOrder = [];
+        }
+        if (!state.scriptsByCode || typeof state.scriptsByCode !== "object") {
+          state.scriptsByCode = {};
+        }
+
+        // Migrate previous per-country storage into a single global list.
+        if (state.addedScriptsByCountry && typeof state.addedScriptsByCountry === "object") {
+          Object.keys(state.addedScriptsByCountry).forEach((countryCode) => {
+            const value = state.addedScriptsByCountry[countryCode];
+            if (Array.isArray(value)) {
+              value.forEach((sourceCode) => {
+                const source = getCountryByCode(sourceCode);
+                if (!source) return;
+                if (!state.scriptsByCode[sourceCode]) {
+                  state.scriptsByCode[sourceCode] = {
+                    lowerChars: splitChars(source.lower),
+                    upperChars: splitChars(source.upper)
+                  };
+                }
+                if (!state.scriptOrder.includes(sourceCode)) {
+                  state.scriptOrder.push(sourceCode);
+                }
+              });
+              return;
+            }
+            if (value && typeof value === "object") {
+              Object.keys(value).forEach((sourceCode) => {
+                const source = getCountryByCode(sourceCode);
+                const script = value[sourceCode];
+                if (!source || !script) return;
+                if (!state.scriptsByCode[sourceCode]) {
+                  state.scriptsByCode[sourceCode] = {
+                    lowerChars: Array.isArray(script.lowerChars)
+                      ? script.lowerChars
+                      : splitChars(source.lower),
+                    upperChars: Array.isArray(script.upperChars)
+                      ? script.upperChars
+                      : splitChars(source.upper)
+                  };
+                }
+                if (!state.scriptOrder.includes(sourceCode)) {
+                  state.scriptOrder.push(sourceCode);
+                }
+              });
+            }
+          });
+        }
+
+        state.scriptOrder = state.scriptOrder.filter(
+          (code) => getCountryByCode(code) && state.scriptsByCode[code]
+        );
+
+        // Ensure default order entries are hydrated from country alphabets.
+        if (!state.scriptOrder.length) {
+          ["fr", "pl"].forEach((code) => {
+            const source = getCountryByCode(code);
+            if (!source) return;
+            state.scriptsByCode[code] = {
+              lowerChars: splitChars(source.lower),
+              upperChars: splitChars(source.upper)
+            };
+            state.scriptOrder.push(code);
+          });
+        }
+        return state;
+      }
+
+      function buildScripts(state) {
+        return state.scriptOrder
+          .map((sourceCode) => {
+            const source = makeScriptFromCountry(sourceCode);
+            const data = state.scriptsByCode[sourceCode];
+            if (!source || !data) return null;
+            return {
+              ...source,
+              lowerChars: Array.isArray(data.lowerChars) ? data.lowerChars : splitChars(source.lower),
+              upperChars: Array.isArray(data.upperChars) ? data.upperChars : splitChars(source.upper)
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function fillAddScriptOptions() {
+        addScriptSelect.innerHTML = "";
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Choose country script to add...";
+        addScriptSelect.appendChild(placeholder);
+
+        countries.forEach((country) => {
+          const option = document.createElement("option");
+          option.value = country.code;
+          option.textContent = `${country.flag} ${country.name}`;
+          addScriptSelect.appendChild(option);
+        });
+      }
+
+      function renderScriptBoxes(state, scripts) {
+        scriptBoxes.innerHTML = "";
+        if (!scripts.length) {
+          const message = document.createElement("p");
+          message.textContent = emptyScriptsMessage;
+          scriptBoxes.appendChild(message);
+          return;
+        }
+
+        scripts.forEach((script) => {
+          const box = document.createElement("div");
+          box.className = "script-box";
+
+          const head = document.createElement("div");
+          head.className = "script-box-head";
+
+          const title = document.createElement("div");
+          title.className = "script-box-title";
+          title.textContent = script.label;
+          head.appendChild(title);
+
+          const actions = document.createElement("div");
+          actions.className = "script-box-actions";
+
+          const order = state.scriptOrder;
+          const idx = state.scriptOrder.indexOf(script.sourceCode);
+
+          const up = document.createElement("button");
+          up.type = "button";
+          up.className = "action-btn";
+          up.textContent = "↑";
+          up.title = "Move script up";
+          up.disabled = idx <= 0;
+          up.addEventListener("click", () => {
+            const next = [...order];
+            const tmp = next[idx - 1];
+            next[idx - 1] = next[idx];
+            next[idx] = tmp;
+            state.scriptOrder = next;
+            saveSelection(state);
+            renderWorkspace(state);
+          });
+          actions.appendChild(up);
+
+          const down = document.createElement("button");
+          down.type = "button";
+          down.className = "action-btn";
+          down.textContent = "↓";
+          down.title = "Move script down";
+          down.disabled = idx < 0 || idx >= order.length - 1;
+          down.addEventListener("click", () => {
+            const next = [...order];
+            const tmp = next[idx + 1];
+            next[idx + 1] = next[idx];
+            next[idx] = tmp;
+            state.scriptOrder = next;
+            saveSelection(state);
+            renderWorkspace(state);
+          });
+          actions.appendChild(down);
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "action-btn";
+          del.textContent = "Delete";
+          del.title = "Delete script";
+          del.addEventListener("click", () => {
+            delete state.scriptsByCode[script.sourceCode];
+            state.scriptOrder = order.filter((code) => code !== script.sourceCode);
+            saveSelection(state);
+            renderWorkspace(state);
+          });
+          actions.appendChild(del);
+
+          head.appendChild(actions);
+          box.appendChild(head);
+
+          const lowerLabel = document.createElement("div");
+          lowerLabel.className = "label-row";
+          lowerLabel.textContent = "Lowercase";
+          box.appendChild(lowerLabel);
+
+          const lowerCells = document.createElement("div");
+          lowerCells.className = "cells";
+          renderCells(lowerCells, script.lowerChars, state.displayMode, script.sourceCode);
+          box.appendChild(lowerCells);
+
+          const upperLabel = document.createElement("div");
+          upperLabel.className = "label-row";
+          upperLabel.textContent = "Uppercase";
+          box.appendChild(upperLabel);
+
+          const upperCells = document.createElement("div");
+          upperCells.className = "cells";
+          renderCells(upperCells, script.upperChars, state.displayMode, script.sourceCode);
+          box.appendChild(upperCells);
+
+          scriptBoxes.appendChild(box);
+        });
+      }
+
+      function renderWorkspace(state) {
+        fillAddScriptOptions();
+        const scripts = buildScripts(state);
+        renderScriptBoxes(state, scripts);
+      }
+
+      function addScript(state) {
+        const sourceCode = addScriptSelect.value;
+        if (!sourceCode) {
+          return;
+        }
+        if (!state.scriptsByCode[sourceCode]) {
+          const source = getCountryByCode(sourceCode);
+          if (!source) return;
+          state.scriptsByCode[sourceCode] = {
+            lowerChars: splitChars(source.lower),
+            upperChars: splitChars(source.upper)
+          };
+          state.scriptOrder.push(sourceCode);
+        }
+        saveSelection(state);
+        renderWorkspace(state);
+      }
+
+      async function init() {
+        try {
+          await loadData();
+        } catch (error) {
+          scriptBoxes.innerHTML = "<p>Failed to load data files. Check the data folder.</p>";
+          console.error(error);
+          return;
+        }
+        const state = normalizeState(loadSavedSelection());
+        viewModeSelect.value = state.displayMode;
+        renderWorkspace(state);
+        addScriptBtn.addEventListener("click", () => addScript(state));
+        viewModeSelect.addEventListener("change", () => {
+          state.displayMode = viewModeSelect.value;
+          saveSelection(state);
+          renderWorkspace(state);
+        });
+        resetBtn.addEventListener("click", () => {
+          const defaults = normalizeState(getDefaultState());
+          localStorage.removeItem(storageKey);
+          state.displayMode = defaults.displayMode;
+          state.scriptOrder = [...defaults.scriptOrder];
+          state.scriptsByCode = { ...defaults.scriptsByCode };
+          viewModeSelect.value = state.displayMode;
+          renderWorkspace(state);
+        });
+      }
+
+      init();
+    </script>
+  </body>
+</html>

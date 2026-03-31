@@ -1,0 +1,692 @@
+[
+  {
+    "code": "al",
+    "flag": "🇦🇱",
+    "name": "Albania"
+  },
+  {
+    "code": "ad",
+    "flag": "🇦🇩",
+    "name": "Andorra"
+  },
+  {
+    "code": "ao",
+    "flag": "🇦🇴",
+    "name": "Angola"
+  },
+  {
+    "code": "ag",
+    "flag": "🇦🇬",
+    "name": "Antigua and Barbuda"
+  },
+  {
+    "code": "ar",
+    "flag": "🇦🇷",
+    "name": "Argentina"
+  },
+  {
+    "code": "au",
+    "flag": "🇦🇺",
+    "name": "Australia"
+  },
+  {
+    "code": "at",
+    "flag": "🇦🇹",
+    "name": "Austria"
+  },
+  {
+    "code": "az",
+    "flag": "🇦🇿",
+    "name": "Azerbaijan"
+  },
+  {
+    "code": "bs",
+    "flag": "🇧🇸",
+    "name": "Bahamas"
+  },
+  {
+    "code": "bb",
+    "flag": "🇧🇧",
+    "name": "Barbados"
+  },
+  {
+    "code": "be",
+    "flag": "🇧🇪",
+    "name": "Belgium"
+  },
+  {
+    "code": "bz",
+    "flag": "🇧🇿",
+    "name": "Belize"
+  },
+  {
+    "code": "bj",
+    "flag": "🇧🇯",
+    "name": "Benin"
+  },
+  {
+    "code": "ba",
+    "flag": "🇧🇦",
+    "name": "Bosnia and Herzegovina"
+  },
+  {
+    "code": "bw",
+    "flag": "🇧🇼",
+    "name": "Botswana"
+  },
+  {
+    "code": "br",
+    "flag": "🇧🇷",
+    "name": "Brazil"
+  },
+  {
+    "code": "bn",
+    "flag": "🇧🇳",
+    "name": "Brunei"
+  },
+  {
+    "code": "bi",
+    "flag": "🇧🇮",
+    "name": "Burundi"
+  },
+  {
+    "code": "cv",
+    "flag": "🇨🇻",
+    "name": "Cabo Verde"
+  },
+  {
+    "code": "cm",
+    "flag": "🇨🇲",
+    "name": "Cameroon"
+  },
+  {
+    "code": "ca",
+    "flag": "🇨🇦",
+    "name": "Canada"
+  },
+  {
+    "code": "cf",
+    "flag": "🇨🇫",
+    "name": "Central African Republic"
+  },
+  {
+    "code": "td",
+    "flag": "🇹🇩",
+    "name": "Chad"
+  },
+  {
+    "code": "cl",
+    "flag": "🇨🇱",
+    "name": "Chile"
+  },
+  {
+    "code": "co",
+    "flag": "🇨🇴",
+    "name": "Colombia"
+  },
+  {
+    "code": "km",
+    "flag": "🇰🇲",
+    "name": "Comoros"
+  },
+  {
+    "code": "cg",
+    "flag": "🇨🇬",
+    "name": "Congo (Republic)"
+  },
+  {
+    "code": "cd",
+    "flag": "🇨🇩",
+    "name": "Congo (DRC)"
+  },
+  {
+    "code": "cr",
+    "flag": "🇨🇷",
+    "name": "Costa Rica"
+  },
+  {
+    "code": "ci",
+    "flag": "🇨🇮",
+    "name": "Cote d'Ivoire"
+  },
+  {
+    "code": "hr",
+    "flag": "🇭🇷",
+    "name": "Croatia"
+  },
+  {
+    "code": "cu",
+    "flag": "🇨🇺",
+    "name": "Cuba"
+  },
+  {
+    "code": "cz",
+    "flag": "🇨🇿",
+    "name": "Czechia"
+  },
+  {
+    "code": "dk",
+    "flag": "🇩🇰",
+    "name": "Denmark"
+  },
+  {
+    "code": "dj",
+    "flag": "🇩🇯",
+    "name": "Djibouti"
+  },
+  {
+    "code": "dm",
+    "flag": "🇩🇲",
+    "name": "Dominica"
+  },
+  {
+    "code": "do",
+    "flag": "🇩🇴",
+    "name": "Dominican Republic"
+  },
+  {
+    "code": "ec",
+    "flag": "🇪🇨",
+    "name": "Ecuador"
+  },
+  {
+    "code": "sv",
+    "flag": "🇸🇻",
+    "name": "El Salvador"
+  },
+  {
+    "code": "gq",
+    "flag": "🇬🇶",
+    "name": "Equatorial Guinea"
+  },
+  {
+    "code": "ee",
+    "flag": "🇪🇪",
+    "name": "Estonia"
+  },
+  {
+    "code": "sz",
+    "flag": "🇸🇿",
+    "name": "Eswatini"
+  },
+  {
+    "code": "fj",
+    "flag": "🇫🇯",
+    "name": "Fiji"
+  },
+  {
+    "code": "fi",
+    "flag": "🇫🇮",
+    "name": "Finland"
+  },
+  {
+    "code": "fr",
+    "flag": "🇫🇷",
+    "name": "France"
+  },
+  {
+    "code": "ga",
+    "flag": "🇬🇦",
+    "name": "Gabon"
+  },
+  {
+    "code": "gm",
+    "flag": "🇬🇲",
+    "name": "Gambia"
+  },
+  {
+    "code": "de",
+    "flag": "🇩🇪",
+    "name": "Germany"
+  },
+  {
+    "code": "gh",
+    "flag": "🇬🇭",
+    "name": "Ghana"
+  },
+  {
+    "code": "gd",
+    "flag": "🇬🇩",
+    "name": "Grenada"
+  },
+  {
+    "code": "gt",
+    "flag": "🇬🇹",
+    "name": "Guatemala"
+  },
+  {
+    "code": "gn",
+    "flag": "🇬🇳",
+    "name": "Guinea"
+  },
+  {
+    "code": "gw",
+    "flag": "🇬🇼",
+    "name": "Guinea-Bissau"
+  },
+  {
+    "code": "gy",
+    "flag": "🇬🇾",
+    "name": "Guyana"
+  },
+  {
+    "code": "ht",
+    "flag": "🇭🇹",
+    "name": "Haiti"
+  },
+  {
+    "code": "hn",
+    "flag": "🇭🇳",
+    "name": "Honduras"
+  },
+  {
+    "code": "hu",
+    "flag": "🇭🇺",
+    "name": "Hungary"
+  },
+  {
+    "code": "is",
+    "flag": "🇮🇸",
+    "name": "Iceland"
+  },
+  {
+    "code": "id",
+    "flag": "🇮🇩",
+    "name": "Indonesia"
+  },
+  {
+    "code": "ie",
+    "flag": "🇮🇪",
+    "name": "Ireland"
+  },
+  {
+    "code": "it",
+    "flag": "🇮🇹",
+    "name": "Italy"
+  },
+  {
+    "code": "jm",
+    "flag": "🇯🇲",
+    "name": "Jamaica"
+  },
+  {
+    "code": "ke",
+    "flag": "🇰🇪",
+    "name": "Kenya"
+  },
+  {
+    "code": "ki",
+    "flag": "🇰🇮",
+    "name": "Kiribati"
+  },
+  {
+    "code": "xk",
+    "flag": "🇽🇰",
+    "name": "Kosovo"
+  },
+  {
+    "code": "lv",
+    "flag": "🇱🇻",
+    "name": "Latvia"
+  },
+  {
+    "code": "ls",
+    "flag": "🇱🇸",
+    "name": "Lesotho"
+  },
+  {
+    "code": "lr",
+    "flag": "🇱🇷",
+    "name": "Liberia"
+  },
+  {
+    "code": "li",
+    "flag": "🇱🇮",
+    "name": "Liechtenstein"
+  },
+  {
+    "code": "lt",
+    "flag": "🇱🇹",
+    "name": "Lithuania"
+  },
+  {
+    "code": "lu",
+    "flag": "🇱🇺",
+    "name": "Luxembourg"
+  },
+  {
+    "code": "mg",
+    "flag": "🇲🇬",
+    "name": "Madagascar"
+  },
+  {
+    "code": "mw",
+    "flag": "🇲🇼",
+    "name": "Malawi"
+  },
+  {
+    "code": "my",
+    "flag": "🇲🇾",
+    "name": "Malaysia"
+  },
+  {
+    "code": "mt",
+    "flag": "🇲🇹",
+    "name": "Malta"
+  },
+  {
+    "code": "mh",
+    "flag": "🇲🇭",
+    "name": "Marshall Islands"
+  },
+  {
+    "code": "mr",
+    "flag": "🇲🇷",
+    "name": "Mauritania"
+  },
+  {
+    "code": "mu",
+    "flag": "🇲🇺",
+    "name": "Mauritius"
+  },
+  {
+    "code": "mx",
+    "flag": "🇲🇽",
+    "name": "Mexico"
+  },
+  {
+    "code": "fm",
+    "flag": "🇫🇲",
+    "name": "Micronesia"
+  },
+  {
+    "code": "md",
+    "flag": "🇲🇩",
+    "name": "Moldova"
+  },
+  {
+    "code": "mc",
+    "flag": "🇲🇨",
+    "name": "Monaco"
+  },
+  {
+    "code": "me",
+    "flag": "🇲🇪",
+    "name": "Montenegro"
+  },
+  {
+    "code": "mz",
+    "flag": "🇲🇿",
+    "name": "Mozambique"
+  },
+  {
+    "code": "na",
+    "flag": "🇳🇦",
+    "name": "Namibia"
+  },
+  {
+    "code": "nr",
+    "flag": "🇳🇷",
+    "name": "Nauru"
+  },
+  {
+    "code": "nl",
+    "flag": "🇳🇱",
+    "name": "Netherlands"
+  },
+  {
+    "code": "nz",
+    "flag": "🇳🇿",
+    "name": "New Zealand"
+  },
+  {
+    "code": "ni",
+    "flag": "🇳🇮",
+    "name": "Nicaragua"
+  },
+  {
+    "code": "ne",
+    "flag": "🇳🇪",
+    "name": "Niger"
+  },
+  {
+    "code": "ng",
+    "flag": "🇳🇬",
+    "name": "Nigeria"
+  },
+  {
+    "code": "no",
+    "flag": "🇳🇴",
+    "name": "Norway"
+  },
+  {
+    "code": "pw",
+    "flag": "🇵🇼",
+    "name": "Palau"
+  },
+  {
+    "code": "pa",
+    "flag": "🇵🇦",
+    "name": "Panama"
+  },
+  {
+    "code": "pg",
+    "flag": "🇵🇬",
+    "name": "Papua New Guinea"
+  },
+  {
+    "code": "py",
+    "flag": "🇵🇾",
+    "name": "Paraguay"
+  },
+  {
+    "code": "pe",
+    "flag": "🇵🇪",
+    "name": "Peru"
+  },
+  {
+    "code": "ph",
+    "flag": "🇵🇭",
+    "name": "Philippines"
+  },
+  {
+    "code": "pl",
+    "flag": "🇵🇱",
+    "name": "Poland"
+  },
+  {
+    "code": "pt",
+    "flag": "🇵🇹",
+    "name": "Portugal"
+  },
+  {
+    "code": "ro",
+    "flag": "🇷🇴",
+    "name": "Romania"
+  },
+  {
+    "code": "rw",
+    "flag": "🇷🇼",
+    "name": "Rwanda"
+  },
+  {
+    "code": "kn",
+    "flag": "🇰🇳",
+    "name": "Saint Kitts and Nevis"
+  },
+  {
+    "code": "lc",
+    "flag": "🇱🇨",
+    "name": "Saint Lucia"
+  },
+  {
+    "code": "vc",
+    "flag": "🇻🇨",
+    "name": "Saint Vincent and the Grenadines"
+  },
+  {
+    "code": "ws",
+    "flag": "🇼🇸",
+    "name": "Samoa"
+  },
+  {
+    "code": "sm",
+    "flag": "🇸🇲",
+    "name": "San Marino"
+  },
+  {
+    "code": "st",
+    "flag": "🇸🇹",
+    "name": "Sao Tome and Principe"
+  },
+  {
+    "code": "sn",
+    "flag": "🇸🇳",
+    "name": "Senegal"
+  },
+  {
+    "code": "sc",
+    "flag": "🇸🇨",
+    "name": "Seychelles"
+  },
+  {
+    "code": "sl",
+    "flag": "🇸🇱",
+    "name": "Sierra Leone"
+  },
+  {
+    "code": "sg",
+    "flag": "🇸🇬",
+    "name": "Singapore"
+  },
+  {
+    "code": "sk",
+    "flag": "🇸🇰",
+    "name": "Slovakia"
+  },
+  {
+    "code": "si",
+    "flag": "🇸🇮",
+    "name": "Slovenia"
+  },
+  {
+    "code": "so",
+    "flag": "🇸🇴",
+    "name": "Somalia"
+  },
+  {
+    "code": "za",
+    "flag": "🇿🇦",
+    "name": "South Africa"
+  },
+  {
+    "code": "ss",
+    "flag": "🇸🇸",
+    "name": "South Sudan"
+  },
+  {
+    "code": "es",
+    "flag": "🇪🇸",
+    "name": "Spain"
+  },
+  {
+    "code": "sr",
+    "flag": "🇸🇷",
+    "name": "Suriname"
+  },
+  {
+    "code": "se",
+    "flag": "🇸🇪",
+    "name": "Sweden"
+  },
+  {
+    "code": "ch",
+    "flag": "🇨🇭",
+    "name": "Switzerland"
+  },
+  {
+    "code": "tz",
+    "flag": "🇹🇿",
+    "name": "Tanzania"
+  },
+  {
+    "code": "tl",
+    "flag": "🇹🇱",
+    "name": "Timor-Leste"
+  },
+  {
+    "code": "tg",
+    "flag": "🇹🇬",
+    "name": "Togo"
+  },
+  {
+    "code": "to",
+    "flag": "🇹🇴",
+    "name": "Tonga"
+  },
+  {
+    "code": "tt",
+    "flag": "🇹🇹",
+    "name": "Trinidad and Tobago"
+  },
+  {
+    "code": "tr",
+    "flag": "🇹🇷",
+    "name": "Turkey"
+  },
+  {
+    "code": "tm",
+    "flag": "🇹🇲",
+    "name": "Turkmenistan"
+  },
+  {
+    "code": "tv",
+    "flag": "🇹🇻",
+    "name": "Tuvalu"
+  },
+  {
+    "code": "ug",
+    "flag": "🇺🇬",
+    "name": "Uganda"
+  },
+  {
+    "code": "gb",
+    "flag": "🇬🇧",
+    "name": "United Kingdom"
+  },
+  {
+    "code": "us",
+    "flag": "🇺🇸",
+    "name": "United States"
+  },
+  {
+    "code": "uy",
+    "flag": "🇺🇾",
+    "name": "Uruguay"
+  },
+  {
+    "code": "uz",
+    "flag": "🇺🇿",
+    "name": "Uzbekistan"
+  },
+  {
+    "code": "vu",
+    "flag": "🇻🇺",
+    "name": "Vanuatu"
+  },
+  {
+    "code": "vn",
+    "flag": "🇻🇳",
+    "name": "Vietnam"
+  },
+  {
+    "code": "zm",
+    "flag": "🇿🇲",
+    "name": "Zambia"
+  },
+  {
+    "code": "zw",
+    "flag": "🇿🇼",
+    "name": "Zimbabwe"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "baseAlphabet": {
+    "lower": "a b c d e f g h i j k l m n o p q r s t u v w x y z",
+    "upper": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
+  },
+  "overrides": {
+    "az": {
+      "lower": "a b c ç d e ə f g ğ h x ı i j k q l m n o ö p r s ş t u ü v y z",
+      "upper": "A B C Ç D E Ə F G Ğ H X I İ J K Q L M N O Ö P R S Ş T U Ü V Y Z"
+    },
+    "cz": {
+      "lower": "a á b c č d ď e é ě f g h ch i í j k l m n ň o ó p q r ř s š t ť u ú ů v w x y ý z ž",
+      "upper": "A Á B C Č D Ď E É Ě F G H CH I Í J K L M N Ň O Ó P Q R Ř S Š T Ť U Ú Ů V W X Y Ý Z Ž"
+    },
+    "de": {
+      "lower": "a ä b c d e f g h i j k l m n o ö p q r s ß t u ü v w x y z",
+      "upper": "A Ä B C D E F G H I J K L M N O Ö P Q R S ẞ T U Ü V W X Y Z"
+    },
+    "ee": {
+      "lower": "a b d e f g h i j k l m n o p r s š z ž t u v õ ä ö ü",
+      "upper": "A B D E F G H I J K L M N O P R S Š Z Ž T U V Õ Ä Ö Ü"
+    },
+    "fi": {
+      "lower": "a b c d e f g h i j k l m n o p q r s t u v w x y z å ä ö",
+      "upper": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Å Ä Ö"
+    },
+    "fr": {
+      "lower": "a à â æ b c ç d e é è ê ë f g h i î ï j k l m n o ô œ p q r s t u ù û ü v w x y z",
+      "upper": "A À Â Æ B C Ç D E É È Ê Ë F G H I Î Ï J K L M N O Ô Œ P Q R S T U Ù Û Ü V W X Y Z"
+    },
+    "hu": {
+      "lower": "a á b c cs d dz dzs e é f g gy h i í j k l ly m n ny o ó ö ő p q r s sz t ty u ú ü ű v w x y z zs",
+      "upper": "A Á B C CS D DZ DZS E É F G GY H I Í J K L LY M N NY O Ó Ö Ő P Q R S SZ T TY U Ú Ü Ű V W X Y Z ZS"
+    },
+    "is": {
+      "lower": "a á b d ð e é f g h i í j k l m n o ó p q r s t u ú v w x y ý z þ æ ö",
+      "upper": "A Á B D Ð E É F G H I Í J K L M N O Ó P Q R S T U Ú V W X Y Ý Z Þ Æ Ö"
+    },
+    "lt": {
+      "lower": "a ą b c č d e ę ė f g h i į y j k l m n o p r s š t u ų ū v z ž",
+      "upper": "A Ą B C Č D E Ę Ė F G H I Į Y J K L M N O P R S Š T U Ų Ū V Z Ž"
+    },
+    "lv": {
+      "lower": "a ā b c č d e ē f g ģ h i ī j k ķ l ļ m n ņ o p r s š t u ū v z ž",
+      "upper": "A Ā B C Č D E Ē F G Ģ H I Ī J K Ķ L Ļ M N Ņ O P R S Š T U Ū V Z Ž"
+    },
+    "mt": {
+      "lower": "a b ċ d e f ġ g għ h ħ i ie j k l m n o p q r s t u v w x z ż",
+      "upper": "A B Ċ D E F Ġ G GĦ H Ħ I IE J K L M N O P Q R S T U V W X Z Ż"
+    },
+    "pl": {
+      "lower": "a ą b c ć d e ę f g h i j k l ł m n ń o ó p r s ś t u w y z ź ż",
+      "upper": "A Ą B C Ć D E Ę F G H I J K L Ł M N Ń O Ó P R S Ś T U W Y Z Ź Ż"
+    },
+    "pt": {
+      "lower": "a à á â ã b c ç d e é ê f g h i í j k l m n o ó ô õ p q r s t u ú v w x y z",
+      "upper": "A À Á Â Ã B C Ç D E É Ê F G H I Í J K L M N O Ó Ô Õ P Q R S T U Ú V W X Y Z"
+    },
+    "ro": {
+      "lower": "a ă â b c d e f g h i î j k l m n o p q r s ș t ț u v w x y z",
+      "upper": "A Ă Â B C D E F G H I Î J K L M N O P Q R S Ș T Ț U V W X Y Z"
+    },
+    "sk": {
+      "lower": "a á ä b c č d ď dz dž e é f g h ch i í j k l ľ ĺ m n ň o ó ô p q r ŕ s š t ť u ú v w x y ý z ž",
+      "upper": "A Á Ä B C Č D Ď DZ DŽ E É F G H CH I Í J K L Ľ Ĺ M N Ň O Ó Ô P Q R Ŕ S Š T Ť U Ú V W X Y Ý Z Ž"
+    },
+    "si": {
+      "lower": "a b c č d e f g h i j k l m n o p r s š t u v z ž",
+      "upper": "A B C Č D E F G H I J K L M N O P R S Š T U V Z Ž"
+    },
+    "es": {
+      "lower": "a b c d e f g h i j k l m n ñ o p q r s t u v w x y z",
+      "upper": "A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z"
+    },
+    "se": {
+      "lower": "a b c d e f g h i j k l m n o p q r s t u v w x y z å ä ö",
+      "upper": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Å Ä Ö"
+    },
+    "tr": {
+      "lower": "a b c ç d e f g ğ h ı i j k l m n o ö p r s ş t u ü v y z",
+      "upper": "A B C Ç D E F G Ğ H I İ J K L M N O Ö P R S Ş T U Ü V Y Z"
+    },
+    "vn": {
+      "lower": "a ă â b c d đ e ê f g h i j k l m n o ô ơ p q r s t u ư v w x y",
+      "upper": "A Ă Â B C D Đ E Ê F G H I J K L M N O Ô Ơ P Q R S T U Ư V W X Y"
+    }
+  }
+}
